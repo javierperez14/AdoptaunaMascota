@@ -1,0 +1,230 @@
+def crear_mascotas():
+    mascotas = [
+        {
+            "nombre": "Luna",
+            "especie": "perro",
+            "edad": 3,
+            "energia": "media",
+            "compatible_ninos": "sí"
+        },
+         {
+            "nombre": "ambar",
+            "especie": "perro",
+            "edad": 4,
+            "energia": "media",
+            "compatible_ninos": "sí"
+        },
+        {
+            "nombre": "Max",
+            "especie": "perro",
+            "edad": 1,
+            "energia": "alta",
+            "compatible_ninos": "no"
+        },
+         {
+            "nombre": "toby",
+            "especie": "perro",
+            "edad": 2,
+            "energia": "alta",
+            "compatible_ninos": "no"
+        },
+        {
+            "nombre": "Coco",
+            "especie": "perro",
+            "edad": 5,
+            "energia": "bajo",
+            "compatible_ninos": "sí"
+        },
+        {
+            "nombre": "Whiskers",
+            "especie": "gato",
+            "edad": 1,
+            "energia": "alta",
+            "compatible_ninos": "no"
+        },
+        {
+            "nombre": "Mimi",
+            "especie": "gato",
+            "edad": 2,
+            "energia": "alta",
+            "compatible_ninos": "sí"
+        },
+        {
+            "nombre": "Shadow",
+            "especie": "gato",
+            "edad": 3,
+            "energia": "media",
+            "compatible_ninos": "no"
+        },
+         {
+            "nombre": "leo",
+            "especie": "gato",
+            "edad": 4,
+            "energia": "media",
+            "compatible_ninos": "sí"
+        },
+          {
+            "nombre": "rocky",
+            "especie": "gato",
+            "edad": 5,
+            "energia": "baja",
+            "compatible_ninos": "sí"
+        },
+        {
+            "nombre": "Bunny",
+            "especie": "conejo",
+            "edad": 1,
+            "energia": "alta",
+            "compatible_ninos": "sí"
+        },
+        {
+            "nombre": "Rocket",
+            "especie": "conejo",
+            "edad": 2,
+            "energia": "alta",
+            "compatible_ninos": "no"
+        },
+        {
+            "nombre": "Buddy",
+            "especie": "conejo",
+            "edad": 3,
+            "energia": "medio",
+            "compatible_ninos": "sí"
+        },
+        {
+            "nombre": "Nala",
+            "especie": "conejo",
+            "edad": 4,
+            "energia": "media",
+            "compatible_ninos": "sí"
+        }, 
+        {
+            "nombre": "Charlie",
+            "especie": "conejo",
+            "edad": 5,
+            "energia": "baja",
+            "compatible_ninos": "no"
+        }
+    ]
+    return mascotas
+
+def obtener_preferencias_usuario():
+  
+    print(f"\n{'='*5} CUÉNTANOS TUS PREFERENCIAS {'='*5}")
+    
+    while True:
+        especie = input("¿Qué especie te interesa? (perro/gato/conejo): ").lower().strip()
+        if especie in ["perro", "gato", "conejo"]:
+            break
+        print("Por favor, ingresa una especie válida: perro, gato o conejo")
+    
+    while True:
+        try:
+            edad_min = int(input("Edad mínima (años): "))
+            edad_max = int(input("Edad máxima (años): "))
+            if edad_min <= edad_max and edad_min >= 0:
+                break
+            print("La edad mínima debe ser menor o igual a la máxima y ambas deben ser positivas")
+        except ValueError:
+            print("Por favor, ingresa números válidos para la edad")
+    
+
+    while True:
+        energia = input("¿Nivel de energía preferido? (alta/media/baja): ").lower().strip()
+        if energia in ["alta", "media", "baja"]:
+            break
+        print("Por favor, ingresa un nivel válido: alta, media o baja")
+    
+
+    while True:
+        ninos = input("¿Tienes niños en casa? (sí/no): ").lower().strip()
+        if ninos in ["sí", "si", "no"]:
+            if ninos == "si":
+                ninos = "sí"
+            break
+        print("Por favor, responde con 'sí' o 'no'")
+    
+    preferencias = {
+        "especie": especie,
+        "edad_min": edad_min,
+        "edad_max": edad_max,
+        "energia": energia,
+        "compatible_ninos": ninos
+    }
+    
+    return preferencias
+
+def filtrar_mascotas_compatibles(mascotas, preferencias):
+    
+    mascotas_compatibles = []
+    
+    for mascota in mascotas:
+
+        especie_compatible = mascota["especie"] == preferencias["especie"]
+        edad_compatible = preferencias["edad_min"] <= mascota["edad"] <= preferencias["edad_max"]
+        energia_compatible = mascota["energia"] == preferencias["energia"]
+        ninos_compatible = True  
+        
+     
+        if preferencias["compatible_ninos"] == "sí":
+            ninos_compatible = mascota["compatible_ninos"] == "sí"
+        
+       
+        if especie_compatible and edad_compatible and energia_compatible and ninos_compatible:
+            mascotas_compatibles.append(mascota)
+    
+    return mascotas_compatibles
+
+def mostrar_mascota(mascota):
+    print(f"\n{'='*50}")
+    print(f" NOMBRE: {mascota['nombre']}")
+    print(f" ESPECIE: {mascota['especie'].capitalize()}")
+    print(f" EDAD: {mascota['edad']} años")
+    print(f" ENERGÍA: {mascota['energia'].capitalize()}")
+    print(f" AMIGABLE CON NIÑOS: {mascota['compatible_ninos'].capitalize()}")
+    print(f"{'='*50}")
+
+def proceso_adopcion():
+    print(f"{'='*5}  ¡Bienvenido a AdoptaUnaMascota! {'='*5}")
+    print("Te ayudamos a encontrar tu compañero perfecto")
+    
+    mascotas = crear_mascotas()
+    preferencias = obtener_preferencias_usuario()
+    mascotas_compatibles = filtrar_mascotas_compatibles(mascotas, preferencias)
+    
+    if not mascotas_compatibles:
+        print("\n Lo sentimos, no encontramos mascotas que coincidan con todas tus preferencias.")
+        print("Te sugerimos ampliar tus criterios de búsqueda.")
+        return
+    
+    print(f"\n ¡Genial! Encontramos {len(mascotas_compatibles)} mascotas compatibles contigo:")
+    
+    
+    for i, mascota in enumerate(mascotas_compatibles, 1):
+        print(f"\n--- MASCOTA {i} DE {len(mascotas_compatibles)} ---")
+        mostrar_mascota(mascota)
+        
+  
+        while True:
+            decision = input("\n¿Quieres adoptar esta mascota? (sí/no): ").lower().strip()
+            if decision in ["sí", "si", "no"]:
+                break
+            print("Por favor, responde con 'sí' o 'no'")
+        
+        if decision in ["sí", "si"]:
+            print(f"\n ¡FELICIDADES! ")
+            print(f"Has adoptado a {mascota['nombre']}!")
+            print(f"Estamos seguros de que {mascota['nombre']} será muy feliz contigo.")
+            print("¡Gracias por adoptar! ")
+            return
+        else:
+            print("Entendido, sigamos viendo opciones...")
+    
+    
+    print("\nHas visto todas las opciones disponibles.")
+    print("Si cambias de opinión, ¡siempre puedes volver!")
+    print("Gracias por considerar la adopción. ")
+
+
+if __name__ == "__main__":
+    proceso_adopcion()
